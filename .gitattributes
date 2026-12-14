@@ -1,0 +1,30 @@
+# Line endings: LF everywhere. Git stores text files with LF and checks them out
+# with LF on every platform, whatever core.autocrlf is set to.
+* text=auto eol=lf
+
+# Windows batch files run under cmd.exe, which misreads LF endings (labels, goto,
+# blocks). Git stores them with LF and always checks them out with CRLF, on every
+# platform, so a batch file committed with LF still works.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary, even when the text heuristic would guess otherwise.
+*.pdf   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.webp  binary
+*.avif  binary
+*.woff  binary
+*.woff2 binary
+*.ttf   binary
+*.otf   binary
+*.zip   binary
+*.gz    binary
+*.jar   binary
+*.mp4   binary
+*.webm  binary
+*.mp3   binary
+*.wav   binary
